@@ -5,6 +5,8 @@ Welcome to the NOAFtodo wiki!
 >       * [1.3.5](#135)
 >       * [1.4.0](#140)
 >       * [1.4.1](#141)
+>       * [1.4.x](#14x)
+>       * [1.5.0](#150)
 >     * [Past roadmap](#past-roadmap)
 
 # Project roadmap
@@ -19,4 +21,10 @@ Welcome to the NOAFtodo wiki!
 - [ ] Get rid of as many hardcoded bindings as possible
 ### 1.4.1
 - [ ] Add command return values
+### 1.4.x
+- [ ] Custom "upcoming" notification times
+- [ ] "Sort by" in normal and listview modes
+### 1.5.0
+- [ ] Arithmetic operations in command line
+- [ ] Conditionals
 ## Past roadmap
