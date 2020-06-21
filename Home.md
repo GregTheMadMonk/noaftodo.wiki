@@ -15,10 +15,10 @@ Welcome to the NOAFtodo wiki!
 Future roadmap is a very approximate view on the upcoming features and is always a subject to change. **X.Y.0** milestones, though, are pretty solid, as their role is to change something in config in one commit.
 ### 1.3.6
 - [x] Allow multi-line commands in config
+- [x] Make some cvars ignored by workspace (`show_*` interfere with `filter`)
 - [ ] Free **noaftodo_daemon.cpp** and **noaftodo.cpp** from cvars
 - [ ] Proper work on animation (basically, improve or rework multistr_c)
 - [ ] Allow to put more than one command in aliases
-- [ ] Make some cvars ignored by workspace (`show_*` interfere with `filter`)
 ### 1.4.0
 - [ ] Replace all setter commands with cvar operations: `:set`, `:toggle` (will completely get rid of `:g`, `:list`, `:vtoggle`, `:lrename`, some others maybe)
 - [ ] Better cvar naming
