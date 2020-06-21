@@ -16,9 +16,9 @@ Future roadmap is a very approximate view on the upcoming features and is always
 ### 1.3.6
 - [x] Allow multi-line commands in config
 - [x] Make some cvars ignored by workspace (`show_*` interfere with `filter`)
+- [x] Allow to put more than one command in aliases
 - [ ] Free **noaftodo_daemon.cpp** and **noaftodo.cpp** from cvars
 - [ ] Proper work on animation (basically, improve or rework multistr_c)
-- [ ] Allow to put more than one command in aliases
 ### 1.4.0
 - [ ] Replace all setter commands with cvar operations: `:set`, `:toggle` (will completely get rid of `:g`, `:list`, `:vtoggle`, `:lrename`, some others maybe)
 - [ ] Better cvar naming
