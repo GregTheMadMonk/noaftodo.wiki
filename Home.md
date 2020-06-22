@@ -20,6 +20,8 @@ Future roadmap is a very approximate view on the upcoming features and is always
 - [ ] Free **noaftodo_daemon.cpp** and **noaftodo.cpp** from cvars
 - [ ] Proper work on animation (basically, improve or rework multistr_c)
 ### 1.4.0
+- [ ] Rewrite command parser
+- [ ] Make `setmeta` actually set meta, for what it does now create `addmeta` command
 - [ ] Replace all setter commands with cvar operations: `:set`, `:toggle` (will completely get rid of `:g`, `:list`, `:vtoggle`, `:lrename`, some others maybe)
 - [ ] Better cvar naming
 - [ ] Get rid of as many hardcoded bindings as possible
