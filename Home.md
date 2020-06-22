@@ -17,7 +17,7 @@ Future roadmap is a very approximate view on the upcoming features and is always
 - [x] Allow multi-line commands in config
 - [x] Make some cvars ignored by workspace (`show_*` interfere with `filter`)
 - [x] Allow to put more than one command in aliases
-- [ ] Free **noaftodo_daemon.cpp** and **noaftodo.cpp** from cvars
+- [x] Free **noaftodo_daemon.cpp** and **noaftodo.cpp** from cvars
 - [ ] Proper work on animation (basically, improve or rework multistr_c)
 ### 1.4.0
 - [ ] Rewrite command parser
