@@ -5,7 +5,7 @@
 >     * [Building](#building)
 >     * [Dependencies](#dependencies)
 >     * [Build flags](#build-flags)
->   * [First launch](#first-launch)
+>   * [First launch, basics](#first-launch-basics)
 >   * [Basic commands and default binds](#basic-commands-and-default-binds)
 >   * [NOAFtodo command interpreter](#noaftodo-command-interpreter)
 >   * [Configuring](#configuring)
@@ -34,7 +34,7 @@ Specify build flags as `FLAG_NAME=1` before `make`.
 * `NO_MQUEUE` - compile with a primitive replacement to message queues from mqueue.h, in case you don't have one on your system, or don't want to use it
 * `NO_ROOT_CHECK` - disable checking EUID for root privileges. Can be achieved by setting **allow_root** to **true** in config, but on some platforms (like Haiku) better remove this feature at all
 * `DEBUG` - just tuns on -g3 flag
-## First launch
+## First launch, basics
 Hey, you've got this far! Time to launch NOAFtodo for the first time.
 
 Upon first launch, if not told otherwise, NOAFtodo creates two files:
@@ -42,6 +42,33 @@ Upon first launch, if not told otherwise, NOAFtodo creates two files:
 * default config (see [noaftodo.conf.template](https://github.com/GregTheMadMonk/noaftodo/blob/master/noaftodo.conf.template)) **noaftodo.conf** in **$XDG_CONFIG_HOME** or, if it's not specified, **$HOME**
 
 If **$HOME** and **$XDG_CONFIG_HOME** are not specified too, both files are going to be created in current directory.
+
+You are greeted with an almost empty terminal window: only title and status bars. Status bar displays something like
+```
+Welcome to NOAFtodo! | NORMAL | All lists | UVCFN_
+```
+First one is just a welcome message.
+Some commands can put their output there too.
+
+The second field displays current mode. There are 5 modes:
+* **NORMAL** - default mode - view list and navigate through it
+* **LISTVIEW** - activated by default with **L** (capital 'L', Shift+L) -  NOAFtodo supports assigning tasks to multiple lists (called **"tags"** internally). In this mode you can view and switch between them as in a regular list
+* **DETAILS** - activated by default with **ENTER** - displays selected entry information in a box. It looks pretty. Scroll text with left and right arrow keys (yeah, very intuitive, I know).
+* **COMMAND** - activated by default with **:** - command mode, where magic happens. Basically the same thing as in most terminal applications when you press **:**
+* **HELP** - activated by default with **?** - remember DETAILS box? I copy-pasted it and made it show help message. Same message could be seen by running `noaftodo -h`. Scrolling with left/right arrow keys, as in DETAILS
+
+Then goes the list (see LISTVIEW descriptsion) number and name. By default, program shows entries from all lists, that's why it says what it says.
+
+Finally, the filters. Besides tags, entries can displayed/hidden based on 5 attributes:
+* **U** (default switch key -, yes, you've guessed it, **U**) - entries that don't fall into any of the following categories
+* **V** (default switch key - **V**) - completed entries
+* **C** (default switch key - **C**) - upcoming entries (the ones that have 24 hours or less left until their due)
+* **F** (... **F**) - failed entries (due now or in the past)
+* **N** (... **N**) - "nodue" entries. Don't have a due, therefore, can't be upcoming or failed
+
+The last attribute (**0**, default switch key - **(** = Shift+0) shows/hides from LISTVIEW lists that don't have visible entries.
+
+The attributes that are filtered-out are shown with **_** (as you can see, by default all entries are shown, but empty lists or list that don't have visible entries are filtered out).
 ## Basic commands and default binds
 ## NOAFtodo command interpreter
 ## Configuring
