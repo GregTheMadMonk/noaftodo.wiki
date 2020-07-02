@@ -7,10 +7,25 @@
 >     * [Build flags](#build-flags)
 >   * [First launch, basics](#first-launch-basics)
 >   * [Basic commands and default binds](#basic-commands-and-default-binds)
+>     * [Adding your first task](#adding-your-first-task)
+>     * [Marking task "completed" and deleting a task](#marking-task-completed-and-deleting-a-task)
+>     * [Editing a task, task meta properties](#editing-a-task-task-meta-properties)
 >   * [NOAFtodo command interpreter](#noaftodo-command-interpreter)
 >   * [Configuring](#configuring)
 
 # NOAFtodo manual
+*NOAFtodo manual is under developement. Some parts of it are finsihed, some yet to be written. Anyway, I hope you find it useful*
+
+Lets agree on following:
+```shell
+$ this # is a shell command
+```
+and
+```shell
+:this # is an internal NOAFtodo command 
+```
+
+On a singl line we will use `shell_command` and `:internal_command`. OK? Let's begin then!
 ## Building/installing
 ### AUR
 If you are an Arch/Arch derivative user, you're lucky. NOAFtodo is available in AUR as **noaftodo-git** (`yay -S noaftodo-git` is your friend. Or any AUR helper of your choice). Cool!
@@ -80,7 +95,10 @@ On a non-empty list, status will also by default show the selected entry ID, las
 ```
 NORMAL | All lists | UVCFN_ | 0/10 | 10%
 ```
+
+**Exiting** noaftodo is easier then ever with quit command (**:q**) bound to **q** and **ESC** keys by default.
 ## Basic commands and default binds
+### Adding your first task
 It's time to add your first entry. Press **A**. You will be moved to command mode: status bar will disappear, replaced by a command prompt:
 ```
 :a 
@@ -115,5 +133,44 @@ Modes are switched with `a`. Assume now is the **7th of June 2020, 12:15**. Some
 * `2021y14h00a1m1d` - take everything as it is now, set year to 2021, hour to 14, minute to 00, switch to relative mode, add 1 month, add 1 day = **the 8th of July 2021, 14:00**
 
 That should be enough for everyone to understand NOAFtodo due format.
+
+Add your first task, for example:
+```
+:a a1d "My first task" "This is my first task"
+```
+
+For the command above, it should appear in the table and get **C** flag assigned as its due is in less than 24 hours.
+
+### Marking task "completed" and deleting a task
+Press space. Task should be marked "completed": it will turn green and get **V** flag assigned. To delete the task, press **d**. Notice, that it doesn't execute corresponding command (`:d`) immediately, but instead puts you in COMMAND mode with it pre-typed. Confirm deletion by pressing ENTER. Your list is empty again.
+### Editing a task, task meta properties
+You can edit a task by executing:
+```
+:a <new-due> <new-title> <new-description> <task-id>
+```
+(bound to **e** and by default autocompleted all fields with their current values). `:a` command means that, in fact, a new task is created the old one is getting replaced with it.
+
+You can also directly edit task properties with:
+```
+:set title <new-title>
+:set desc <new-description>
+:set due <new-due>
+```
+
+One more thing to know about tasks is task meta properties. Task meta string is set with
+```
+:setmeta <prop_1> <val_1> <prop_2> <val_2> ...	# replaces old meta
+						# or
+:setmeta %meta% <prop_n+1> <val_n+1> ...	# append meta values without ressetting meta
+```
+
+Supported meta properties:
+* **nodue** - **true** or **false** (= anything that is not **true**) - disables task due checks. **noddue** task can't be failed, or upcoming, but you can complete it. Shortcut for creating a **nodue** task: `:a - <title> <description>`
+* **on_completed** - NOAFtodo internal command to be executed on task completion
+* **on_uncompleted** - NOAFtodo internal command to be executed when the task switches from being completed to not completed
+* **on_failed** - NOAFtodo internal command to be executed when the task is faild
+* **on_coming** - NOAFtodo internal command to be executed blah blah blah
+
+All **on_...** events are executed by a **daemon** and won't work without it running.
 ## NOAFtodo command interpreter
 ## Configuring
