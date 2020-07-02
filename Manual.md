@@ -175,6 +175,7 @@ One more thing to know about tasks is task meta properties. Task meta string is 
 
 Supported meta properties:
 * **nodue** - **true** or **false** (= anything that is not **true**) - disables task due checks. **noddue** task can't be failed, or upcoming, but you can complete it. Shortcut for creating a **nodue** task: `:a - <title> <description>`
+* **warn_time** - custom time for the entry to be counted as upcoming. If not set, interpreted as "1d"
 * **on_completed** - NOAFtodo internal command to be executed on task completion
 * **on_uncompleted** - NOAFtodo internal command to be executed when the task switches from being completed to not completed
 * **on_failed** - NOAFtodo internal command to be executed when the task is failed
