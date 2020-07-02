@@ -90,6 +90,29 @@ It's time to add your first entry. Press **A**. You will be moved to command mod
 ```
 `<id>` is optional, it is used to replace existing entries instead of adding new ones.
 `<title>` and `<description>` are self-explanatory. If fields contain spaces or semicolons, you should put them in quotes or put a **\** before every space or semicolon.
-`<due>` is where it gets interesting.
+`<due>` is where it gets interesting. Date/time is specified as:
+* `[number]y` - year
+* `[number]m` - month
+* `[number]d` - day
+* `[number]h` - hour (24-hour format is used)
+* just a `[number]` with nothing after - minute
+
+A few examples:
+* `2020y06m07d12h15` - the 7th of June 2020, 12:15
+* `14h30` - 14:30
+
+`<due>` value could be interpreted in two modes: **absolute** (default) and **relative**:
+* **absulute**: values specified in `<due>` override current date/time
+* **relative**: values specified in `<due>` are added to current date/time
+
+Modes are switched with `a`. Assume now is the **7th of June 2020, 12:15**. Some due strings and what they mean in that case:
+* `45` - take everything as it is now, override minutes to be 45 = **the 7th of June 2020, 12:45**
+* `30d` - take everything as it is now, override day to be 30 = **the 30th of June 2020, 12:15**
+* `70d` - ...., day is 70 = 70th of June = **the 10th of July 2020, 12:15**
+* `a45` - take everything as it is, switch to relative mode, add 45 minutes = **the 7th of June 2020, 13:00**
+* `17h00a1d` - take everything as it is now, set hour to be 17, minute to 00, switch to relative mode, add 1d = **the 8th of June 2020, 17:00**
+* `2021y14h00a1m1d` - take everything as it is now, set year to 2021, hour to 14, minute to 00, switch to relative mode, add 1 month, add 1 day = **the 8th of July 2021, 14:00**
+
+That should be enough for everyone to understand NOAFtodo due format.
 ## NOAFtodo command interpreter
 ## Configuring
