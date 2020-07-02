@@ -10,8 +10,12 @@
 >     * [Adding your first task](#adding-your-first-task)
 >     * [Marking task "completed" and deleting a task](#marking-task-completed-and-deleting-a-task)
 >     * [Editing a task, task meta properties](#editing-a-task-task-meta-properties)
+>     * [Switching between lists](#switching-between-lists)
+>     * [Renaming a list](#renaming-a-list)
+>     * [Assigning task to a list](#assigning-task-to-a-list)
 >   * [NOAFtodo command interpreter](#noaftodo-command-interpreter)
 >   * [Configuring](#configuring)
+>   * [Tips and tricks](#tips-and-tricks)
 
 # NOAFtodo manual
 *NOAFtodo manual is under developement. Some parts of it are finsihed, some yet to be written. Anyway, I hope you find it useful*
@@ -96,6 +100,9 @@ On a non-empty list, status will also by default show the selected entry ID, las
 NORMAL | All lists | UVCFN_ | 0/10 | 10%
 ```
 
+By default, NOAFtodo should also start a background daemon (and kill it upon exit).
+If you have **notify-send** (see [Building](#building)) on your machine, you should see a notification that will confirm that the daemon is launched. You will also be notified about task status updates, deletion, completion.
+
 **Exiting** noaftodo is easier then ever with quit command (**:q**) bound to **q** and **ESC** keys by default.
 ## Basic commands and default binds
 ### Adding your first task
@@ -141,6 +148,8 @@ Add your first task, for example:
 
 For the command above, it should appear in the table and get **C** flag assigned as its due is in less than 24 hours.
 
+Tasks by default are assinged to the list you are currently viewing. If you view all lists, it's assigned to list 0.
+
 ### Marking task "completed" and deleting a task
 Press space. Task should be marked "completed": it will turn green and get **V** flag assigned. To delete the task, press **d**. Notice, that it doesn't execute corresponding command (`:d`) immediately, but instead puts you in COMMAND mode with it pre-typed. Confirm deletion by pressing ENTER. Your list is empty again.
 ### Editing a task, task meta properties
@@ -158,19 +167,41 @@ You can also directly edit task properties with:
 ```
 
 One more thing to know about tasks is task meta properties. Task meta string is set with
-```
+```shell
 :setmeta <prop_1> <val_1> <prop_2> <val_2> ...	# replaces old meta
 						# or
-:setmeta %meta% <prop_n+1> <val_n+1> ...	# append meta values without ressetting meta
+:setmeta %meta% <prop_n+1> <val_n+1> ...	# appends meta values without ressetting meta
 ```
 
 Supported meta properties:
 * **nodue** - **true** or **false** (= anything that is not **true**) - disables task due checks. **noddue** task can't be failed, or upcoming, but you can complete it. Shortcut for creating a **nodue** task: `:a - <title> <description>`
 * **on_completed** - NOAFtodo internal command to be executed on task completion
 * **on_uncompleted** - NOAFtodo internal command to be executed when the task switches from being completed to not completed
-* **on_failed** - NOAFtodo internal command to be executed when the task is faild
+* **on_failed** - NOAFtodo internal command to be executed when the task is failed
 * **on_coming** - NOAFtodo internal command to be executed blah blah blah
 
 All **on_...** events are executed by a **daemon** and won't work without it running.
+
+### Switching between lists
+New lists are created automatically when you rename them or add new tasks to them.
+#### From command mode
+From NORMAL mode, press **:** and run
+```
+:set tag_filter <list_id> # go to list with any number
+```
+#### From LISTVIEW (go only to existing lists and lists in between them)
+Go to LISTVIEW (**L**). Select wanted list and press ENTER
+
+### Renaming a list
+When viewing a list:
+```
+:set pname <list_name>
+```
+
+### Assigning task to a list
+```
+:set parent <list_id>
+```
 ## NOAFtodo command interpreter
 ## Configuring
+## Tips and tricks
