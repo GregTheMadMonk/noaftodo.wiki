@@ -69,6 +69,27 @@ Finally, the filters. Besides tags, entries can displayed/hidden based on 5 attr
 The last attribute (**0**, default switch key - **(** = Shift+0) shows/hides from LISTVIEW lists that don't have visible entries.
 
 The attributes that are filtered-out are shown with **_** (as you can see, by default all entries are shown, but empty lists or list that don't have visible entries are filtered out).
+
+You can also filter tasks (and lists in LISTVIEW) by their names/descriptions using regular expressions. Default key for this is **/**. If regex filter is not empty, it will be displayed in filter section. For example,
+```
+NORMAL | All lists | UVCFN_ [e abc] [l def]
+```
+On a non-empty list, status will also by default show the selected entry ID, last entry ID, and percentage of entries that are cpmpleted:
+```
+NORMAL | All lists | UVCFN_ | 0/10 | 10%
+```
+means that you are seeing entries that match **abc** pattern and lists that match **def** pattern.
 ## Basic commands and default binds
+It's time to add your first entry. Press **A**. You will be moved to command mode: status bar will disappear, replaced by a command prompt:
+```
+:a 
+```
+`:a` is a command for adding entries. Its syntax:
+```
+:a <due> <title> <description>[ <id>]
+```
+`<id>` is optional, it is used to replace existing entries instead of adding new ones.
+`<title>` and `<description>` are self-explanatory. If fields contain spaces or semicolons, you should put them in quotes or put a **\** before every space or semicolon.
+`<due>` is where it gets interesting.
 ## NOAFtodo command interpreter
 ## Configuring
