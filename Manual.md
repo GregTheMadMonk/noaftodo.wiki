@@ -74,11 +74,12 @@ You can also filter tasks (and lists in LISTVIEW) by their names/descriptions us
 ```
 NORMAL | All lists | UVCFN_ [e abc] [l def]
 ```
+means that you are seeing entries that match **abc** pattern and lists that match **def** pattern.
+
 On a non-empty list, status will also by default show the selected entry ID, last entry ID, and percentage of entries that are cpmpleted:
 ```
 NORMAL | All lists | UVCFN_ | 0/10 | 10%
 ```
-means that you are seeing entries that match **abc** pattern and lists that match **def** pattern.
 ## Basic commands and default binds
 It's time to add your first entry. Press **A**. You will be moved to command mode: status bar will disappear, replaced by a command prompt:
 ```
