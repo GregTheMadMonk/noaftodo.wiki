@@ -176,8 +176,8 @@ One more thing to know about tasks is task meta properties. Task meta string is 
 Supported meta properties:
 * **nodue** - **true** or **false** (= anything that is not **true**) - disables task due checks. **noddue** task can't be failed, or upcoming, but you can complete it. Shortcut for creating a **nodue** task: `:a - <title> <description>`
 * **warn_time** - custom time for the entry to be counted as upcoming. If not set, interpreted as "1d"
-* **on_completed**, **on_uncompleted**, **on_failed**, **on_coming** - NOAFtodo internal command to be executed on task completion, when the task is switched form completed to not completed, when task becomes failed or upcoming
-* **ignore_global_on_failed**, **ignore_global_on_coming**, **ignore_global_on_removed**, **ignore_global_on_completed**, **ignore_global_on_uncompleted** - when set to **true**, makes the task ignore global events
+* **on_completed**, **on_uncompleted**, **on_failed**, **on_coming** **on_edited** - NOAFtodo internal command to be executed on task completion, when the task is switched form completed to not completed, when task becomes failed or upcoming
+* **ignore_global_on_failed**, **ignore_global_on_coming**, **ignore_global_on_removed**, **ignore_global_on_completed**, **ignore_global_on_uncompleted**, **ignore_global_on_edited** - when set to **true**, makes the task ignore global events
 
 All **on_...** events are executed by a **daemon** and won't work without it running.
 
