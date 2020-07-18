@@ -1,5 +1,5 @@
 > * [Home page](https://github.com/GregTheMadMonk/noaftodo/wiki)
-> * **Manual**
+> * **Guide** ([manpage](https://github.com/GregTheMadMonk/noaftodo/wiki/NOAFtodo-manpage))
 >   * [Building/installing](#buildinginstalling)
 >     * [AUR](#aur)
 >     * [Building](#building)

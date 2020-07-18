@@ -1,3 +1,6 @@
+
+> * [Home page](https://github.com/GregTheMadMonk/noaftodo/wiki)
+> * [Guide](https://github.com/GregTheMadMonk/noaftodo/wiki/Manual) (**manpage**)
 ```
 NOAFTODO(1)                    NOAFtodo man page                   NOAFTODO(1)
 
