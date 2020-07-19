@@ -1,6 +1,6 @@
 
 > * [Home page](https://github.com/GregTheMadMonk/noaftodo/wiki)
-> * [Guide](https://github.com/GregTheMadMonk/noaftodo/wiki/Manual) (**manpage**)
+> * [Guide](https://github.com/GregTheMadMonk/noaftodo/wiki/Guide) (**manpage**)
 ```
 NOAFTODO(1)                    NOAFtodo man page                   NOAFTODO(1)
 
@@ -92,6 +92,11 @@ COMMAND MODE
 
               execute shell command
 
+       :!!<command>
+
+              execute shell command, don't track output (for lauching programs
+              that have a TUI or something
+
        :d
 
               remove selected task.
@@ -102,7 +107,7 @@ COMMAND MODE
 
        :exec <filename>[ script]
 
-              execute  a  config  file.  Execute default config with "exec de‐
+              execute a config file. Execute default  config  with  "exec  de‐
               fault". With "script" cvars from config are not set as default
 
        :if <true|false> <do-if-true>[ <do-if-false>]
@@ -119,8 +124,8 @@ COMMAND MODE
 
        :math <num1> <op> <num2>[ <name>]
 
-              calculate math expression (+,-,/,*,=,<,>,min,max) and  write  to
-              cvar  <name>.  If  <name> is not specifed, just print the result
+              calculate  math  expression (+,-,/,*,=,<,>,min,max) and write to
+              cvar <name>. If <name> is not specifed, just  print  the  result
               out
 
        :q
@@ -129,30 +134,30 @@ COMMAND MODE
 
        :save[ <filename>]
 
-              force the list save. If <filename> is  not  specified,  override
+              force  the  list  save. If <filename> is not specified, override
               opened file.
 
        :setmeta[ <name1> <value1>[ <name2> <value2>[ ...]]]
 
-              set  task  meta. If no arguments are specified, clear task meta.
-              To  add  properties  to  meta,  use  "setmeta   %meta%   <name1>
+              set task meta. If no arguments are specified, clear  task  meta.
+              To   add   properties  to  meta,  use  "setmeta  %meta%  <name1>
               <value1>...". "setmeta <name>" will erase only <name> meta prop‐
               erty
 
        :set <name>[ <value>]
 
-              set cvar value. If <value> is not specified, reset cvar  to  de‐
+              set  cvar  value. If <value> is not specified, reset cvar to de‐
               fault value.
 
        :ver <VERSION>
 
-              is  used to specify config version to notify about possible out‐
+              is used to specify config version to notify about possible  out‐
               dated config files.
 
 NORMAL MODE COLUMNS
-       NORMAL mode columns are specified in  "norm.cols.all"  and  "norm.cols"
+       NORMAL  mode  columns  are specified in "norm.cols.all" and "norm.cols"
        cvars (for when all lists/only one list is viewed correspondingly). You
-       can also set some NORMAL mode columns  to  display  their  values  with
+       can  also  set  some  NORMAL  mode columns to display their values with
        "det.cols".
 
        D
@@ -204,7 +209,7 @@ LISTVIEW MODE COLUMNS
               shows list title
 
 STATUS FIELDS
-       Status fields are  specified  in  "norm.status_fields"  and  "livi.sta‐
+       Status  fields  are  specified  in  "norm.status_fields" and "livi.sta‐
        tus_fields" cvars for NORMAL and LISTVIEW correspondingly.
 
        f
@@ -225,7 +230,7 @@ STATUS FIELDS
 
        P
 
-              shows  the  amount  of completed entries on the list against the
+              shows the amount of completed entries on the  list  against  the
               total amount of attached entries
 
        p
@@ -239,20 +244,20 @@ STATUS FIELDS
 TROUBLESHOOTING
    CONFIG VERSION MISMATCH
        Means that your config is declared for the other vesion of noaftodo. Go
-       through  list  file and all config files you have included, and replace
+       through list file and all config files you have included,  and  replace
        config version numbers in all "ver " commands (also, you would probably
        need to update some commands in configs. For this, see program changel‐
        ogs on Github: https://github.com/GregTheMadMonk/noaftodo).
 
    LIST VERSION MISMATCH
        Open NOAFtodo. If list loaded correctly, re-save it to another location
-       with  ":save <filename>" (just ":save" won't work in safemode!). <file‐
+       with ":save <filename>" (just ":save" won't work in safemode!).  <file‐
        name> could be the same as the list you have loaded, if you are a brave
-       one.  Program  will save the list in correct format. If the list wasn't
+       one. Program will save the list in correct format. If the  list  wasn't
        loaded correctly, you will have to modify it manually. Sad(
 
 EPILOGUE
-       Apology for bad english and  probably  not  very  useful  manpage.   <3
+       Apology  for  bad  english  and  probably  not very useful manpage.  <3
        Y'all! Peace!
 
 

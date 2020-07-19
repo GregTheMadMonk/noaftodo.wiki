@@ -17,8 +17,8 @@
 >   * [Configuring](#configuring)
 >   * [Tips and tricks](#tips-and-tricks)
 
-# NOAFtodo manual
-*NOAFtodo manual is under developement. Some parts of it are finsihed, some yet to be written. Anyway, I hope you find it useful*
+# NOAFtodo guide
+*NOAFtodo guide is under developement. Some parts of it are finsihed, some yet to be written. Anyway, I hope you find it useful*
 
 Lets agree on following:
 ```shell
