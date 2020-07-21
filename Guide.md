@@ -208,7 +208,7 @@ When viewing a list:
 ```
 ## NOAFtodo command interpreter
 NOAFtodo command interpreter is not very advanced, but still does a more than a simple program command interpreter should do.
-### Varibales
+### Variables
 *(aka console variables aka cvars)*
 
 Let's start with variables. Variables are set with
@@ -233,7 +233,7 @@ There is two ways to access a variable's value:
 ```
 
 Let's try it now!
-```
+```shell
 :set a "a bc"	# set variable a to "a bc"
 :echo a		# prints "a" in status
 :echo %a%	# prints "a bc" in status
