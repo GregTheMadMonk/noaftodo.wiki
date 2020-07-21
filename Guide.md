@@ -14,6 +14,7 @@
 >     * [Renaming a list](#renaming-a-list)
 >     * [Assigning task to a list](#assigning-task-to-a-list)
 >   * [NOAFtodo command interpreter](#noaftodo-command-interpreter)
+>     * [Variables](#variables)
 >   * [Configuring](#configuring)
 >   * [Tips and tricks](#tips-and-tricks)
 
@@ -29,7 +30,7 @@ and
 :this # is an internal NOAFtodo command 
 ```
 
-On a singl line we will use `shell_command` and `:internal_command`. OK? Let's begin then!
+On a single line we will use `shell_command` and `:internal_command`. OK? Let's begin then!
 ## Building/installing
 ### AUR
 If you are an Arch/Arch derivative user, you're lucky. NOAFtodo is available in AUR as **noaftodo-git** (`yay -S noaftodo-git` is your friend. Or any AUR helper of your choice). Cool!
@@ -70,20 +71,24 @@ First one is just a welcome message.
 Some commands can put their output there too.
 
 The second field displays current mode. There are 5 modes:
-* **NORMAL** - default mode - view list and navigate through it
-* **LISTVIEW** - activated by default with **L** (capital 'L', Shift+L) -  NOAFtodo supports assigning tasks to multiple lists (called **"tags"** internally). In this mode you can view and switch between them as in a regular list
-* **DETAILS** - activated by default with **ENTER** - displays selected entry information in a box. It looks pretty. Scroll text with left and right arrow keys (yeah, very intuitive, I know).
-* **COMMAND** - activated by default with **:** - command mode, where magic happens. Basically the same thing as in most terminal applications when you press **:**
-* **HELP** - activated by default with **?** - remember DETAILS box? I copy-pasted it and made it show help message. Same message could be seen by running `noaftodo -h`. Scrolling with left/right arrow keys, as in DETAILS
+| Mode | Default shortcut | Description |
+| ---- | ---------------- | ----------- |
+| **NORMAL** 	| - | default mode - view list and navigate through it |
+| **LISTVIEW**	| **L** | NOAFtodo supports assigning tasks to multiple lists (called **"tags"** internally). In this mode you can view and switch between them as in a regular list |
+| **DETAILS**	| **ENTER** | displays selected entry information in a box. It looks pretty. Scroll text with left and right arrow keys (yeah, very intuitive, I know) |
+| **COMMAND**	| **:** | command mode, where magic happens. Basically the same thing as in most terminal applications when you press **:** |
+| **HELP**	| **?** | remember DETAILS box? I copy-pasted it and made it show the list of commands and their descriptions. Scrolling with left/right arrow keys, as in DETAILS |
 
 Then goes the list (see LISTVIEW descriptsion) number and name. By default, program shows entries from all lists, that's why it says what it says.
 
 Finally, the filters. Besides tags, entries can displayed/hidden based on 5 attributes:
-* **U** (default switch key -, yes, you've guessed it, **U**) - entries that don't fall into any of the following categories
-* **V** (default switch key - **V**) - completed entries
-* **C** (default switch key - **C**) - upcoming entries (the ones that have 24 hours or less left until their due)
-* **F** (... **F**) - failed entries (due now or in the past)
-* **N** (... **N**) - "nodue" entries. Don't have a due, therefore, can't be upcoming or failed
+| Visibility flag | (Default) switch with | Description |
+| --------------- | --------------------- | ----------- |
+| **U** | yes, you've guessed it, **U** | entries that don't fall into any of the following categories |
+| **V** | **V** | completed entries |
+| **C** | **C** | upcoming entries (the ones that have 24 hours or less left until their due) |
+| **F** | **F** | failed entries (due now or in the past) |
+| **N** | **N** | "nodue" entries. Don't have a due, therefore, can't be upcoming or failed |
 
 The last attribute (**0**, default switch key - **(** = Shift+0) shows/hides from LISTVIEW lists that don't have visible entries.
 
@@ -202,5 +207,48 @@ When viewing a list:
 :set parent <list_id>
 ```
 ## NOAFtodo command interpreter
+NOAFtodo command interpreter is not very advanced, but still does a more than a simple program command interpreter should do.
+### Varibales
+*(aka console variables aka cvars)*
+
+Let's start with variables. Variables are set with
+```
+:set <var_name> <var_value>
+```
+
+Some of them represent internal program variables (list incoming... soon), others are created by you, for you.
+If there is no variable named **var_name**, `:set` command will create it.
+
+Executing just
+```
+:set <var_name>
+```
+will reset variable **var_name** to its default value or, if one does not exist, will just delete it.
+
+There is two ways to access a variable's value:
+```shell
+%var_name%	# is replaced with variable value as-it-is
+%%var_name%%	# is replaced with variable value with '\' before all "special" characters
+		# by the way, comments start with '#' if you didn't guess yet
+```
+
+Let's try it now!
+```
+:set a "a bc"	# set variable a to "a bc"
+:echo a		# prints "a" in status
+:echo %a%	# prints "a bc" in status
+:echo %%a%%	# does the same as previous command,
+
+# but let's see the difference between
+# % and %%
+
+:set b %a%	# <=> :set b a bc : b is assigned a value of "a", " bc" is ignored
+:set c %%a%%	# <=> :set c a\ bc : c is assigned a value of "a bc"
+:set d "%a%"	# d = c
+
+:echo %b%	# outputs only "a" to status
+:echo %c%	# outputs "a bc"
+:echo %d%	# same
+```
 ## Configuring
 ## Tips and tricks
