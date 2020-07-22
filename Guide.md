@@ -280,7 +280,7 @@ Aliases are created with:
 
 You can put alias arguments in alias command as **%arg1%**, **%arg2%**, etc.
 Upon execution interpreter will try to find arguments in alias command starting from 1.
-When a string is not found, argument replacement is stopped, and all subsequent arguments are just appended to command.
+All arguments for which a place to replace was not found are appended to the command at the end.
 
 Let's look at an example:
 
