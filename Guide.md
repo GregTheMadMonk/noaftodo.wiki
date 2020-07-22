@@ -278,7 +278,7 @@ Aliases are created with:
 
 #### Alias arguments
 
-You can put alias arguments in alias command as **%arg1**, **%arg2**, etc.
+You can put alias arguments in alias command as **%arg1%**, **%arg2%**, etc.
 Upon execution interpreter will try to find arguments in alias command starting from 1.
 When a string is not found, argument replacement is stopped, and all subsequent arguments are just appended to command.
 
