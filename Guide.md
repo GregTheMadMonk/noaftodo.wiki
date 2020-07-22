@@ -15,6 +15,8 @@
 >     * [Assigning task to a list](#assigning-task-to-a-list)
 >   * [NOAFtodo command interpreter](#noaftodo-command-interpreter)
 >     * [Variables](#variables)
+>     * [Arithmetics](#arithmetics)
+>     * [Aliases](#aliases)
 >   * [Configuring](#configuring)
 >   * [Tips and tricks](#tips-and-tricks)
 
@@ -51,9 +53,11 @@ $ gmake  # on Solaris 11
 ### Build flags
 
 Specify build flags as `FLAG_NAME=1` before `make`.
-* `NO_MQUEUE` - compile with a primitive replacement to message queues from mqueue.h, in case you don't have one on your system, or don't want to use it
-* `NO_ROOT_CHECK` - disable checking EUID for root privileges. Can be achieved by setting **allow_root** to **true** in config, but on some platforms (like Haiku) better remove this feature at all
-* `DEBUG` - just tuns on -g3 flag
+| Flag name | Flag description |
+| --------- | ---------------- |
+| `NO_MQUEUE` | Compile with a primitive replacement to message queues from **mqueue.h**, in case you don't have one on your system, or don't want to use it |
+| `NO_ROOT_CHECK` | Disable checking EUID for root privileges. Can be achieved by setting **allow_root** to **true** in config, but on some platforms (like Haiku) better remove this feature at all |
+| `DEBUG` | Just tuns on **-g3** flag |
 ## First launch, basics
 Hey, you've got this far! Time to launch NOAFtodo for the first time.
 
@@ -73,21 +77,21 @@ Some commands can put their output there too.
 The second field displays current mode. There are 5 modes:
 | Mode | Default shortcut | Description |
 | ---- | ---------------- | ----------- |
-| **NORMAL** 	| - | default mode - view list and navigate through it |
+| **NORMAL** 	| None | Default mode - view list and navigate through it |
 | **LISTVIEW**	| **L** | NOAFtodo supports assigning tasks to multiple lists (called **"tags"** internally). In this mode you can view and switch between them as in a regular list |
-| **DETAILS**	| **ENTER** | displays selected entry information in a box. It looks pretty. Scroll text with left and right arrow keys (yeah, very intuitive, I know) |
-| **COMMAND**	| **:** | command mode, where magic happens. Basically the same thing as in most terminal applications when you press **:** |
-| **HELP**	| **?** | remember DETAILS box? I copy-pasted it and made it show the list of commands and their descriptions. Scrolling with left/right arrow keys, as in DETAILS |
+| **DETAILS**	| **ENTER** | Displays selected entry information in a box. It looks pretty. Scroll text with left and right arrow keys (yeah, very intuitive, I know) |
+| **COMMAND**	| **:** | Command mode, where magic happens. Basically the same thing as in most terminal applications when you press **:** |
+| **HELP**	| **?** | Remember DETAILS box? I copy-pasted it and made it show the list of commands and their descriptions. Scrolling with left/right arrow keys, as in DETAILS |
 
 Then goes the list (see LISTVIEW descriptsion) number and name. By default, program shows entries from all lists, that's why it says what it says.
 
 Finally, the filters. Besides tags, entries can displayed/hidden based on 5 attributes:
 | Visibility flag | (Default) switch with | Description |
 | --------------- | --------------------- | ----------- |
-| **U** | yes, you've guessed it, **U** | entries that don't fall into any of the following categories |
-| **V** | **V** | completed entries |
-| **C** | **C** | upcoming entries (the ones that have 24 hours or less left until their due) |
-| **F** | **F** | failed entries (due now or in the past) |
+| **U** | Yes, you've guessed it, **U** | Entries that don't fall into any of the following categories |
+| **V** | **V** | Completed entries |
+| **C** | **C** | Upcoming entries (the ones that have 24 hours or less left until their due) |
+| **F** | **F** | Failed entries (due now or in the past) |
 | **N** | **N** | "nodue" entries. Don't have a due, therefore, can't be upcoming or failed |
 
 The last attribute (**0**, default switch key - **(** = Shift+0) shows/hides from LISTVIEW lists that don't have visible entries.
@@ -179,10 +183,12 @@ One more thing to know about tasks is task meta properties. Task meta string is 
 ```
 
 Supported meta properties:
-* **nodue** - **true** or **false** (= anything that is not **true**) - disables task due checks. **noddue** task can't be failed, or upcoming, but you can complete it. Shortcut for creating a **nodue** task: `:a - <title> <description>`
-* **warn_time** - custom time for the entry to be counted as upcoming. If not set, interpreted as "1d"
-* **on_completed**, **on_uncompleted**, **on_failed**, **on_coming** **on_edited** - NOAFtodo internal command to be executed on task completion, when the task is switched form completed to not completed, when task becomes failed or upcoming
-* **ignore_global_on_failed**, **ignore_global_on_coming**, **ignore_global_on_removed**, **ignore_global_on_completed**, **ignore_global_on_uncompleted**, **ignore_global_on_edited** - when set to **true**, makes the task ignore global events
+| Property name | Property Description |
+| ------------- | -------------------- |
+| **nodue** | **true** or **false** (= anything that is not **true**) - disables task due checks. **nodue** task can't be failed or upcoming, but you can complete it. Shortcut for creating a **nodue** task: `:a - <title> <description>` |
+| **warn_time** | Custom time for the entry to be counted as upcoming. If not set, interpreted as "1d" |
+| **on_completed**, **on_uncompleted**, **on_failed**, **on_coming** **on_edited** | NOAFtodo internal command to be executed on task completion, when the task is switched form completed to not completed, when task becomes failed or upcoming |
+| **ignore_global_on_failed**, **ignore_global_on_coming**, **ignore_global_on_removed**, **ignore_global_on_completed**, **ignore_global_on_uncompleted**, **ignore_global_on_edited** | When set to **true**, makes the task ignore global events |
 
 All **on_...** events are executed by a **daemon** and won't work without it running.
 
@@ -232,6 +238,8 @@ There is two ways to access a variable's value:
 		# by the way, comments start with '#' if you didn't guess yet
 ```
 
+In this guide, we will highligh variable names as **%varname%**.
+
 Let's try it now!
 ```shell
 :set a "a bc"	# set variable a to "a bc"
@@ -250,5 +258,41 @@ Let's try it now!
 :echo %c%	# outputs "a bc"
 :echo %d%	# same
 ```
+
+### Arithmetics
+
+Currently the only way to perfrom arithmetci operations is to execute
+```shell
+:math <operand1> <operator> <operand2> <var_name>
+```
+
+The result is written in **%var_name%** variables, or, if unspecified, to **%ret%**.
+See the `:math` command description on the ([manpage](https://github.com/GregTheMadMonk/noaftodo/wiki/NOAFtodo-manpage)) to see supported operations.
+
+### Aliases
+
+Aliases are created with:
+```shell
+:alias <alias_name> <alias_command>
+```
+
+#### Alias arguments
+
+You can put alias arguments in alias command as **%arg1**, **%arg2**, etc.
+Upon execution interpreter will try to find arguments in alias command starting from 1.
+When a string is not found, argument replacement is stopped, and all subsequent arguments are just appended to command.
+
+Let's look at an example:
+
+```shell
+:alias g "set id" # from scripts/legacy_aliases.conf
+
+:g 1	# executes ":set id 1"
+
+:alias vtoggle "toggle filter.%arg1%" # from scripts/legacy_aliases.conf
+
+:vtoggle complete	# executes ":toggle filter.complete"
+```
+
 ## Configuring
 ## Tips and tricks
