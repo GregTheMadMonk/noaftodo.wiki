@@ -83,10 +83,10 @@ COMMAND MODE
        :bind <key> <command> <mode> <autoexec>
 
               bind  <key> to <command>. <mode> speciifes, which modes use this
-              bind (mask, see noaftodo_cui.h for CUI_MODE_* values).  If  <au‐
-              toexec> is "true", execute command on key hit, otherwise just go
-              into command mode with it. Running as just "bind <key>"  removes
-              a bind.
+              bind (mask, see noaftodo_cui.h for MODE_* values). If <autoexec>
+              is  "true",  execute  command on key hit, otherwise just go into
+              command mode with it. Running as just  "bind  <key>"  removes  a
+              bind.
 
        :!<command>
 
@@ -239,7 +239,7 @@ STATUS FIELDS
 
        s
 
-              shows cui_status value (output of commands)
+              shows status value (output of commands)
 
 TROUBLESHOOTING
    CONFIG VERSION MISMATCH
@@ -262,5 +262,5 @@ EPILOGUE
 
 
 
-1.4.3                              July 2020                       NOAFTODO(1)
+1.4.4                              July 2020                       NOAFTODO(1)
 ```
