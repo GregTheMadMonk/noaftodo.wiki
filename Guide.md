@@ -38,10 +38,11 @@ On a single line we will use `shell_command` and `:internal_command`. OK? Let's 
 If you are an Arch/Arch derivative user, you're lucky. NOAFtodo is available in AUR as **noaftodo-git** (`yay -S noaftodo-git` is your friend. Or any AUR helper of your choice). Cool!
 
 ### Building
-If not/you just want to build it yourself/maybe, even contribute, run GNU make: 
+If not/you just want to build it yourself/maybe, even contribute, build NOAFtodo using **cmake** to produce build files and then **GNU make** to build the program: 
 ```shell
-$ make   # on most systems
-$ gmake  # on Solaris 11
+$ cd path/to/noaftodo/repo
+$ mkdir build && cd build # you can use any directory for building, but build/* is already configured to be ignored via .gitignore
+$ cmake .. && make  # replace "make" with "gmake" on Solaris 11 and maybe some other systems
 ```
 
 `sudo make install` also should put **noaftodo** binary to **/usr/bin**.
