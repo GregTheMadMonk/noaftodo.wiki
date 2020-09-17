@@ -53,12 +53,14 @@ $ cmake .. && make  # replace "make" with "gmake" on Solaris 11 and maybe some o
 
 ### Build flags
 
-Specify build flags as `FLAG_NAME=1` before `make`.
+Specify build flags as `FLAG_NAME=1` or `FLAG_NAME=VALUE` before running `cmake`.
 | Flag name | Flag description |
 | --------- | ---------------- |
-| `NO_MQUEUE` | Compile with a primitive replacement to message queues from **mqueue.h**, in case you don't have one on your system, or don't want to use it |
-| `NO_ROOT_CHECK` | Disable checking EUID for root privileges. Can be achieved by setting **allow_root** to **true** in config, but on some platforms (like Haiku) better remove this feature at all |
+| `NO_MQUEUE` | Compile with a primitive replacement to message queues from **mqueue.h**, in case you don't have one on your system, or don't want to use it (on by default on Haiku) |
+| `NO_ROOT_CHECK` | Disable checking EUID for root privileges. Can be achieved by setting **allow_root** to **true** in config, but on some platforms (like Haiku) better remove this feature at all (on by default on Haiku) |
 | `DEBUG` | Just tuns on **-g3** flag |
+| `PKGROOT` | `PKGROOT` value, if set, will be used as a path to package root during `make install`. Used, for example, while making package in [PKGBUILD](https://github.com/GregTheMadMonk/noaftodo/blob/master/pkg/PKGBUILD) |
+| `PKGNAME` | `PKGNAME` value, if set, will specify the name of the directory under **$PKGROOT/usr/share/licenses/** and **$PKGROOT/etc/** where other program files are installed (again, see [PKGBUILD](https://github.com/GregTheMadMonk/noaftodo/blob/master/pkg/PKGBUILD)) |
 ## First launch, basics
 Hey, you've got this far! Time to launch NOAFtodo for the first time.
 
