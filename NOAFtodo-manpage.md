@@ -41,8 +41,7 @@ OPTIONS
 
        -I, --interpreter
 
-              start in interpreter mode. Argument after it will be executed as
-              a command
+              start in interpreter mode
 
        -k, --kill-daemon
 
@@ -58,7 +57,7 @@ OPTIONS
 
        -r, --refire
 
-              if  daemon  is  running, re-fire startup events (like, notifica‐
+              if daemon is running, re-fire startup  events  (like,  notifica‐
               tions)
 
        -v, --verbose
@@ -71,6 +70,31 @@ OPTIONS
 
 COMMAND MODE
    COMMANDS
+       :timeline.focus_closest
+
+              same as timeline.focus, but prior to it selects closest entry to
+              current position on TIMELINE
+
+       :timeline.focus
+
+              focus selected entry in TIMELINE mode
+
+       :timeline.next
+
+              select next entry on the timeline
+
+       :timeline.prev
+
+              select previous entry on the timeline
+
+       :timeline.scale_down
+
+              scale down timeline
+
+       :timeline.scale_up
+
+              scale up timeline
+
        :a <due> <title> <description>[ <id>]
 
               add or override a task. If <id> is not specified, a new task  is
@@ -181,6 +205,10 @@ NORMAL MODE COLUMNS
 
               shows what list the task is attached to
 
+       r
+
+              remaining time until task due
+
        t
 
               shows task title
@@ -262,5 +290,5 @@ EPILOGUE
 
 
 
-1.4.4                              July 2020                       NOAFTODO(1)
+1.4.5                            January 2021                      NOAFTODO(1)
 ```
