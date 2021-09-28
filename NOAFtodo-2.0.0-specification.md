@@ -2,7 +2,7 @@ This page is to help me settle on what I want to see and implement in NOAFtodo a
 
 ## Ideology
 
-NOAFtodo aims to be minimal, yet highly customizable TODO-manager.
+What?!
 
 ## Project structure
 ### Overall
